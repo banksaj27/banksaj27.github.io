@@ -363,7 +363,7 @@
     function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
     function boldMe(a){return escapeHtml(a).replace("Adam Banks",'<span class="me">Adam Banks</span>');}
     function renderRich(text){return escapeHtml(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2">$1</a>').replace(/\n/g,"<br>");}
-    function renderMeta(venue,year){const p=[venue,year].filter(Boolean);return p.length?`<p class="meta">${escapeHtml(p.join(" · "))}</p>`:"";}
+    function renderMeta(venue,year){const p=[venue,year].filter(Boolean);return p.length?`<p class="meta">${escapeHtml(p.join(" - "))}</p>`:"";}
     const LINK_LABELS={arxiv:"arXiv",pdf:"PDF",code:"code",demo:"demo",itch:"itch.io"};
     function renderLinks(links){
       const items=Object.entries(links||{}).filter(([,u])=>u).map(([k,u])=>`<li><a href="${escapeHtml(u)}">${LINK_LABELS[k]||escapeHtml(k)}</a></li>`);
